@@ -1,58 +1,421 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <title>Lab Innovation - Bank Al-Maghrib</title>
+    <meta charset="UTF-8">
+    <title>Innovation Lab - Bank Al-Maghrib</title>
+    <style>
+        :root {
+            --bam-violet: #4a235a; /* Violet foncé inspiré du logo */
+            --bam-blue: #1a3a5f;   /* Bleu foncé pour les onglets et calendrier */
+            --white: #ffffff;
+            --light-gray: #f4f4f4;
+        }
 
-  <style>
-    body{
-      margin:0;
-      font-family:Arial;
-      background:#0b1020;
-      color:white;
-      text-align:center;
-    }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--white);
+            color: #333;
+        }
 
-    header{
-      padding:100px 20px;
-    }
+        /* Header Section */
+        header {
+            display: block;
+            padding: 20px 50px;
+            border-bottom: 3px solid var(--bam-violet);
+        }
 
-    h1{
-      font-size:60px;
-    }
+        .header-container {
+            width: 100%;
+        }
 
-    p{
-      font-size:22px;
-      color:#cbd5e1;
-    }
+        .hero-section {
+            width: 100%;
+            margin-bottom: 20px;
+        }
 
-    .btn{
-      background:#00d4ff;
-      padding:15px 30px;
-      border-radius:10px;
-      color:black;
-      text-decoration:none;
-      font-weight:bold;
-    }
-  </style>
+        /* Simulating the side-by-side photo and logo */
+        .hero-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .hero-photo {
+            width: 70%;
+            height: 300px;
+            background-color: #ddd;
+            text-align: center;
+            vertical-align: middle;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .hero-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logo-box {
+            width: 30%;
+            text-align: right;
+            vertical-align: middle;
+            padding-left: 20px;
+        }
+
+        .logo-placeholder {
+            font-weight: bold;
+            color: var(--bam-violet);
+            font-size: 24pt;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: var(--bam-blue);
+            padding: 0 50px;
+        }
+
+        .nav-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-item {
+            display: inline-block;
+            position: relative;
+        }
+
+        .nav-link {
+            display: block;
+            color: white;
+            padding: 15px 20px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        /* Dropdown Menu for "À Propos" */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 250px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        .nav-item:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            color: #333;
+            padding: 10px 15px;
+            text-decoration: none;
+            display: block;
+            border-bottom: 1px solid #eee;
+            font-size: 10pt;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f1f1f1;
+            color: var(--bam-violet);
+        }
+
+        /* Search Bar */
+        .search-container {
+            padding: 10px 50px;
+            background-color: #f9f9f9;
+            text-align: right;
+        }
+
+        .search-bar {
+            padding: 8px;
+            width: 250px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        /* Main Content */
+        .container {
+            padding: 40px 50px;
+        }
+
+        .content-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .main-col {
+            width: 65%;
+            vertical-align: top;
+            padding-right: 40px;
+        }
+
+        .sidebar-col {
+            width: 35%;
+            vertical-align: top;
+        }
+
+        .lab-intro h1 {
+            color: var(--bam-violet);
+            border-left: 5px solid var(--bam-violet);
+            padding-left: 15px;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 350px;
+            background-color: #000;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            border-radius: 8px;
+        }
+
+        /* Calendar Styling */
+        .calendar-box {
+            background-color: var(--bam-blue);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .calendar-header {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            padding-bottom: 10px;
+        }
+
+        .calendar-grid {
+            width: 100%;
+            text-align: center;
+            border-collapse: collapse;
+        }
+
+        .calendar-grid th {
+            padding: 5px;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        .calendar-grid td {
+            padding: 8px;
+            cursor: pointer;
+        }
+
+        .calendar-grid td:hover {
+            background-color: rgba(255,255,255,0.2);
+            border-radius: 4px;
+        }
+
+        .today {
+            background-color: var(--bam-violet);
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        /* Footer - Inspired by the 3rd image */
+        footer {
+            background-color: var(--bam-blue);
+            color: white;
+            padding: 40px 50px;
+            margin-top: 50px;
+        }
+
+        .footer-table {
+            width: 100%;
+        }
+
+        .footer-col {
+            width: 33%;
+            vertical-align: top;
+        }
+
+        .footer-col h4 {
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-size: 11pt;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+            font-size: 9pt;
+            opacity: 0.8;
+        }
+
+        .copyright {
+            text-align: center;
+            padding: 20px;
+            background-color: #122a46;
+            font-size: 8pt;
+            color: #aaa;
+        }
+    </style>
 </head>
-
 <body>
 
-<header>
-  <h1>Lab Innovation</h1>
+    <!-- Top Section with Photo and Logo -->
+    <header>
+        <table class="hero-table">
+            <tr>
+                <td class="hero-photo">
+                    <!-- Remplacez 'photo_bam.jpg' par votre photo de Bank Al-Maghrib -->
+                    <div style="padding: 100px; background: #eee; color: #666;">[Photo de Bank Al-Maghrib]</div>
+                </td>
+                <td class="logo-box">
+                    <div class="logo-placeholder">BANK AL-MAGHRIB</div>
+                    <div style="color: var(--bam-violet); font-size: 10pt;">Innovation Lab</div>
+                </td>
+            </tr>
+        </table>
+    </header>
 
-  <p>
-    Le futur de l’innovation digitale
-    au sein de Bank Al-Maghrib
-  </p>
+    <!-- Navigation Bar -->
+    <nav>
+        <ul class="nav-list">
+            <li class="nav-item">
+                <a href="#" class="nav-link">🏠</a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">À Propos</a>
+                <div class="dropdown-content">
+                    <a href="#">Statut et missions</a>
+                    <a href="#">Stratégie</a>
+                    <a href="#">Responsabilité Sociétale</a>
+                    <a href="#">Valeurs</a>
+                    <a href="#">Histoire</a>
+                    <a href="#">La Banque en quelques dates</a>
+                    <a href="#">Anciens Gouverneurs</a>
+                    <a href="#">Anciens Directeurs Généraux</a>
+                    <a href="#">Gouvernance</a>
+                    <a href="#">Structure</a>
+                    <a href="#">Organes de contrôle</a>
+                    <a href="#">Système de Contrôle Interne</a>
+                    <a href="#">Organisation</a>
+                    <a href="#">Organigramme</a>
+                    <a href="#">Réseau</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Etats comptables et financiers</a>
+                    <a href="#">Situation comptable</a>
+                    <a href="#">Etats financiers</a>
+                </div>
+            </li>
+            <li class="nav-item"><a href="#" class="nav-link">Publications & Recherche</a></li>
+            <li class="nav-item"><a href="#" class="nav-link">Nouveautés</a></li>
+            <li class="nav-item"><a href="#" class="nav-link">Événements</a></li>
+        </ul>
+    </nav>
 
-  <br>
+    <!-- Search Bar -->
+    <div class="search-container">
+        <input type="text" class="search-bar" placeholder="Rechercher...">
+    </div>
 
-  <a class="btn" href="#">
-    Découvrir
-  </a>
-</header>
+    <!-- Main Content -->
+    <div class="container">
+        <table class="content-table">
+            <tr>
+                <td class="main-col">
+                    <div class="lab-intro">
+                        <h1>Innovation Lab</h1>
+                        <p>
+                            Bienvenue sur la plateforme officielle du Lab Innovation de Bank Al-Maghrib. 
+                            Cet espace est dédié à l'exploration des nouvelles technologies financières, 
+                            à l'expérimentation de solutions agiles et à la promotion d'un écosystème 
+                            dynamique pour le secteur bancaire marocain.
+                        </p>
+                    </div>
+                    
+                    <!-- Placeholder for Video -->
+                    <div class="video-placeholder">
+                        [Espace réservé pour votre Vidéo]
+                    </div>
+                </td>
+                
+                <td class="sidebar-col">
+                    <!-- Calendar Section -->
+                    <div class="calendar-box">
+                        <div class="calendar-header">Agenda - 17 Mai</div>
+                        <table class="calendar-grid">
+                            <tr>
+                                <th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th>S</th><th>D</th>
+                            </tr>
+                            <tr>
+                                <td></td><td></td><td></td><td></td><td>1</td><td>2</td><td>3</td>
+                            </tr>
+                            <tr>
+                                <td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td>
+                            </tr>
+                            <tr>
+                                <td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td class="today">17</td>
+                            </tr>
+                            <tr>
+                                <td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td>
+                            </tr>
+                            <tr>
+                                <td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Footer - Inspired by the layout of image 3 -->
+    <footer>
+        <table class="footer-table">
+            <tr>
+                <td class="footer-col">
+                    <h4>Actualités</h4>
+                    <ul class="footer-links">
+                        <li>BAM le Podcast</li>
+                        <li>Discours</li>
+                        <li>Principaux indicateurs</li>
+                        <li>Vidéothèque</li>
+                    </ul>
+                </td>
+                <td class="footer-col">
+                    <h4>Services rendus au public</h4>
+                    <ul class="footer-links">
+                        <li>Réclamation</li>
+                        <li>Droit au compte</li>
+                        <li>Comparateur des tarifs bancaires</li>
+                        <li>API (Application Programming Interface)</li>
+                    </ul>
+                </td>
+                <td class="footer-col">
+                    <h4>Informations</h4>
+                    <ul class="footer-links">
+                        <li>Droit d'accès à l'information</li>
+                        <li>Inclusion financière</li>
+                        <li>Monnaie virtuelle</li>
+                        <li>CERT-BAM</li>
+                    </ul>
+                </td>
+            </tr>
+        </table>
+    </footer>
+    <div class="copyright">
+        Copyright © Bank Al-Maghrib 2026 | Plan de site | Mentions légales | Contactez-nous
+    </div>
 
 </body>
 </html>
